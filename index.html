@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>E-commerce</title>
+	<link rel="stylesheet" type="text/css" href="style.css">
+</head>
+<body>
+	<header class="header">
+		<h1>Luxurious Girls Do perfect makeup</h1>
+		<nav>
+			<ul class="menu">
+				<li><a href="#">Inicio</a></li>
+				<li><a href="#boca">Produtos</a></li>
+				<li><a href="#carrinho">Carrinho</a></li>
+				<li><a href="#contato">Contato</a></li>
+			</ul>
+		</nav>
+
+		<div>
+			✨ Bem-vindos ao Luxurious Girls Do Perfect Makeup! ✨
+
+Aqui, a beleza ganha um toque de luxo e sofisticação. Nosso site foi criado especialmente para quem ama maquiagem e quer se sentir ainda mais confiante e poderosa no dia a dia.
+
+No Luxurious Girls Do Perfect Makeup, você encontra produtos incríveis, dicas de make e tudo o que precisa para realçar sua beleza com praticidade e estilo. Cada detalhe foi pensado para oferecer qualidade, tendência e aquele acabamento perfeito que você merece.
+
+💄 Descubra, experimente e arrase — porque toda garota merece um toque de luxo! 💖
+		</div>
+	</header>
+
+	<main class="container">
+		<section class="products">
+
+			<article class="product-card">
+				<h2 id="boca">Base Boca Rosa</h2>
+				<p>A Base Boca Rosa Beauty é a escolha perfeita Com longa duração, a base resiste ao calor e à rotina do dia a dia, mantendo a maquiagem bonita por horas. Sua fórmula também é confortável, não craquela e se adapta a diferentes tipos de pele.uma pele uniforme, radiante e pronta para arrasar em qualquer ocasião!</p>
+				<img src="bocarosa.jpg" width="200">
+				<span class="price">R$70,00</span>
+				<button onclick="addTocart('Base Boca Rosa">Comprar</button>
+			</article>
+
+			<article class="product-card">
+				<h2 id="facial">Pó Facial Solto Boca Rosa</h2>
+				<p>O Pó Solto Boca Rosa Beauty by Payot é o segredo para uma maquiagem impecável e duradoura. Com textura leve e fina, ele sela a maquiagem sem pesar, deixando a pele com um acabamento suave e natural.
+
+Ideal para controlar o brilho ao longo do dia, o pó ajuda a manter a pele uniforme, sem marcar linhas ou poros, garantindo aquele efeito profissional que valoriza qualquer make.
+
+✨ Destaque seu visual com praticidade e elegância pele bonita o dia todo!</p>
+				<img src="po.webp" width="200" height="200">
+				<span class="price">R$45,00</span>
+				<button onclick="addTocart('Pó Facial Solto Boca Rosa">Comprar</button>
+			</article>
+
+			<article class="product-card">
+				<h2>Máscara de Cílios Boca Rosa</h2>
+				<p>A Máscara de Cílios Boca Rosa Beauty é perfeita para quem quer um olhar marcante e poderoso em poucos segundos. Com um aplicador que alcança até os menores fios, ela proporciona volume intenso, alongamento e definição, deixando os cílios mais destacados e cheios.
+
+Sua fórmula de alta fixação ajuda a manter o efeito por horas, sem borrar ou pesar, garantindo praticidade no dia a dia e um acabamento profissional.
+
+✨ Realce seu olhar e conquiste cílios incríveis com apenas uma aplicação!</p>
+				<img src="rimel.webp" width="200">
+				<span class="price">R$70,00</span>
+				<button onclick="addTocart('Máscara de Cílios Boca Rosa">Comprar</button>
+			</article>
+
+		</section>
+
+		<section id="carrinho" class="cart">
+			<h2 id="carrinho">Carrinho de Compras</h2>
+			<ul id="cart-itens"></ul>
+			<p><strong>Total: R$ <span id="total">0</span></strong></p>
+			<button onclink="clearCart()">Limpar Carrinho></button>
+		</section>
+	
+	</main>
+
+	<footer class="rodape">
+		<h2 id="contato">Contato</h2>
+		<ul class="rodape-2">
+			<li> <a href="https://pt-br.facebook.com/" target="_blank"> <img src="facebook.png" width="35px"> </a> </li>
+			<li> <a href="https://www.instagram.com/?flo=true" target="_blank"> <img src="instagram.png" width="35px"> </a> </li>
+			<li> <a href="https://www.youtube.com/" target="_blank"> <img src="youtube.png" width="35px"> </a> </li>
+		</ul>
+		<p>&copy; 2026 - Luxurious Girls Do Perfect Makeup!  | não é só maquiagem, é atitude, poder e luxo em cada traço 💄✨</p>
+
+	</footer>
+
+	<script>
+		let cart = [];
+		let total = 0;
+
+		function addToCart(product, price) {
+			cart.push({ product, price });
+			total += price;
+
+			updateCart();
+		}
+
+		function updateCart() {
+			const cartList = document.getElementById("cart-items");
+			cartList.innerHTML = "";
+
+			cart.forEach(item => {
+				const li = document.createElement("li");
+				li.textContent = `${item.product} - R$ ${item.price}`;
+				cartList.appendChild(li);
+			});
+
+			document.getElementById("total").textContent = total;
+		}
+
+		function clearCart() {
+			cart = [];
+			total = 0;
+			updateCart();
+		}
+	</script>
+
+</body>
+</html>
